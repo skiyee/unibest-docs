@@ -6,7 +6,7 @@ import { nav, sidebar } from './navbar-sidebar';
 
 const buildTime = dayjs().format('YYYY-MM-DD HH:mm:ss');
 
-const base = '/unibest-docs/'; // default is /
+const base = process.env.DOCS_BASE || '/';
 
 // https://vitepress.dev/reference/site-config
 export default defineConfig({
