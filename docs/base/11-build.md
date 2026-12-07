@@ -6,10 +6,20 @@
 - `wx 小程序`：`pnpm dev:mp-weixin`，然后打开微信开发者工具，导入本地文件夹，选择本项目的 `dist/dev/mp-weixin` 文件。
 - ![alt text](./assets/11-1.png)
 
-- `APP 平台`：`pnpm dev:app`，然后打开 `HBuilderX`，导入刚刚生成的 `dist/dev/app` 文件夹，选择运行到 `模拟器`( `开发时优先使用` )，或者 `运行到安卓/ios 基座` (真机调试时使用) 。
+> 项目会尝试自动打开微信开发者工具。如果控制台出现 `timeout` 或自动打开失败，通常是微信开发者工具安装路径和默认路径不一致，或开发者工具服务端口未启用。可以手动打开微信开发者工具并导入 `dist/dev/mp-weixin`，也可以在项目 `env/.env` 中配置 `WECHAT_DEVTOOLS_CLI_PATH` 为实际 CLI 路径，配置一次后后续直接运行 `pnpm dev:mp-weixin` 即可。
+
+- `APP 平台`：`pnpm dev:app`，然后打开 `HBuilderX`，导入刚刚生成的 `dist/dev/app` 文件夹，选择运行到 `模拟器`( `开发时优先使用` )，或者 `运行到 ios 基座` (真机调试时使用) 。
+
+> **如果不是 `iOS` 端 ，请查看 [App 专题章节 - 3.app 热更新](/base/18-app#_3-app-热更新)**
+>
+> **如果不是 `iOS` 端 ，请查看 [App 专题章节 - 3.app 热更新](/base/18-app#_3-app-热更新)**
+>
+> **如果不是 `iOS` 端 ，请查看 [App 专题章节 - 3.app 热更新](/base/18-app#_3-app-热更新)**
+>
+> 重要的事情说三遍！
 
 ![alt text](./assets/11-2.png)
-
+![alt text](./assets/11-22.png)
 ![alt text](./assets/11-3.png)
 ![alt text](./assets/11-4.png)
 
@@ -22,6 +32,8 @@
 - `h5 平台`： `pnpm build:h5`，打包后的文件在 `dist/build/h5`，可以放到 web 服务器，如 nginx 运行。如果最终不是放在根目录，可以在 `manifest.config.ts` 文件的 `h5.router.base` 属性进行修改。
 - `wx 小程序`：`pnpm build:mp-weixin`，打包后的文件在 `dist/build/mp-weixin`，然后通过微信开发者工具导入，并点击右上角的“上传”按钮进行上传。
 - `APP 平台`：`pnpm build:app`，然后打开 `HBuilderX`，导入刚刚生成的 `dist/build/app` 文件夹，选择 `发行` - `原生APP-云打包`。
+
+> 如果项目使用了 `App` 本地原生插件，需要先查看 [App 专题章节 - 打包原生插件](/base/18-app#_4-打包原生插件)，标准基座不会包含你自己的本地原生插件。
 
 ![alt text](./assets/11-13.png)
 ![alt text](./assets/11-5.png)

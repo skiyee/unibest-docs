@@ -1,14 +1,37 @@
-# 微信交流群
+# 交流群
 
-> 作者最近比较忙，本来想隐藏交流群的，但是还是有人通过加我微信，要去交流群，索性还是放开吧。
+千万记得 `先看一遍文档`，可以解决大部分基础疑问。
 
-最近作者在复习，准备面试，群消息关注较少，希望见谅。
+> 必看章节：[uni 插件篇](/base/3-plugin) 和 [常见问题](/base/14-faq)
 
-再次提醒，千万记得 `先看一遍文档`，两个小时就看完了吧。
+## 免费 QQ 群
 
-![alt text](https://oss.laf.run/ukw0y1-site/unibest-discussion-group/wechat.jpeg)
+①②③④⑤⑥ 群已满，下面是 ⑦ 群。
 
-> 如果上面的微信群满了，请使用下面的 QQ 群，QQ 群不会过期，长期有效。
+<FreshImage src="https://oss.laf.run/ukw0y1-site/unibest-discussion-group/qq.jpg" height="auto" width="300" alt="QQ群二维码" />
 
-① 群已满，下面是 ② 群。
-![alt text](https://oss.laf.run/ukw0y1-site/unibest-discussion-group/qq.jpeg)
+> QQ 群永久有效，微信群 7 天就过期。QQ 群无需每 7 天替换一次。
+
+## 付费微信群
+
+目前已经有 `9个` 微信群，维护需要精力（回答各种问题）。从 `2025-07-01` 开始，不再提供免费微信交流群。
+
+如果确实有需要的，进群后发 `专属红包 20元` 给群主 `菲鸽` 即可。(注意：没发的会被移出群聊。)
+
+<FreshImage src="https://oss.laf.run/ukw0y1-site/unibest-discussion-group/wechat-vip.jpg" height="300" width="auto" alt="微信群VIP" />
+
+> 专属红包这样发：
+
+<div style="display: flex; justify-content: center; height: 400px;">
+<FreshImage src="https://oss.laf.run/ukw0y1-site/unibest-discussion-group/red-pocket.jpg" height="auto" width="auto" alt="专属红包" />
+</div>
+
+## 联系我
+
+如果你有商业上的合作需求，或者想定制化 unibest，欢迎联系我，备注：`商业合作`。
+
+如果你有外包需求，也可以联系我，备注：`外包`。
+
+<p style="text-align: center;">
+<img width=200px src="https://oss.laf.run/ukw0y1-site/wx-me.jpg">
+</p>

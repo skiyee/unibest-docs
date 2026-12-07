@@ -1,14 +1,27 @@
 # 相关链接
 
+## Unibest Demo 分支演示地址
+
+- [演示地址](https://unibest-tech.github.io/hello-unibest/#/)
+- [仓库地址-github](https://github.com/unibest-tech/hello-unibest)
+- [仓库地址-gitee](https://gitee.com/feige996/hello-unibest)
+
 ## UI 组件库
 
-- [wot-ui](https://wot-design-uni.netlify.app) -- `五星推荐⭐⭐⭐⭐⭐`
+- [wot-ui](https://wot-design-uni.cn) -- `五星推荐⭐⭐⭐⭐⭐，unibest默认内置`
+  > [wot-ui 备用地址](https://wot-design-uni.netlify.app)
 - [uni-ui](https://uniapp.dcloud.net.cn/component/uniui/uni-ui.html)
 - [uv-ui](https://www.uvui.cn/)
+- [uview-plus](https://uiadmin.net/uview-plus/)
+- [TuniaoUI](https://vue3.tuniaokj.com/zh-CN/)
+- [Sard uniapp](https://sard.wzt.zone/sard-uniapp-docs/)
+- [FirstUI](https://doc.firstui.cn/)(部分组件收费)
+- [ThorUI](https://thorui.cn/doc/)(部分组件收费)
 
 ## 原子类 CSS
 
 - [UnoCSS](https://unocss.dev/) -- `五星推荐⭐⭐⭐⭐⭐`
+- [UnoCss 中文](https://unocss.jiangruyi.com/)
 - [tailwindcss](https://tailwindcss.com/)
 
 ## icons
@@ -29,6 +42,9 @@
 
   > 精致的下拉刷新和上拉加载 js 框架，一套代码多端运行，支持 `uni-app`。
 
+- [QRCode](https://uqrcode.cn/doc/document/native.html)
+  > 全端适配的二维码组件，
+
 ## uni-app
 
 - [uni-app 官网](https://uniapp.dcloud.net.cn/)
@@ -36,8 +52,8 @@
 
 ## 图表库
 
-- [ucharts](https://www.ucharts.cn/v2/#/)
 - [lime-echart](https://gitee.com/liangei/lime-echart)
+- [ucharts](https://www.ucharts.cn/v2/#/)
 
 > 其他可以在 `uni-app` 插件市场找：[uniapp chart](https://ext.dcloud.net.cn/search?q=chart)
 

@@ -2,7 +2,7 @@
 
 ## 引言
 
-有群友第一次看到 `unibest` 里面 `vue` 文件 `route-block` 这种写法，表示很奇怪，重来没见过！
+有群友第一次看到 `unibest` 里面 `vue` 文件 `route-block` 这种写法，表示很奇怪，从来没见过！
 
 ```vue
 <route lang="json5">
@@ -15,10 +15,48 @@
 </route>
 
 <template>
-  <view class="text-green-500"> 菲鸽，你好，我喜欢你！ </view>
+  <view class="text-green-500">菲鸽，你好，我喜欢你！</view>
 </template>
 ```
 
+> 2025-08-28 更新， `route-block` 在 `v3.12.0` 已被 `definePage` 替代.
+
+- 对象形式（静态配置）：
+
+```js
+definePage({
+  style: {
+    navigationBarTitleText: '首页',
+  },
+});
+```
+
+- 函数形式（动态计算）：
+
+```js
+definePage(() => ({
+  style: {
+    navigationBarTitleText: computedTitle(),
+  },
+}));
+```
+
+- 异步函数形式（异步数据获取）：
+
+```js
+definePage(async () => {
+  const title = await fetchPageTitle();
+  return {
+    style: {
+      navigationBarTitleText: title,
+    },
+  };
+});
+```
+
+更多详情请看：[definePage](https://uni-helper.js.org/blog/definepage)
+
+<!--
 ## uni 插件总览
 
 哈哈，这个当然是 `uni插件` 的功劳了，具体点是 `@uni-helper/vite-plugin-uni-pages` 插件的功劳，该插件由 `uni-helper` 官方团队开发。
@@ -29,7 +67,7 @@
 | :----------------------------------: | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 |      @dcloudio/vite-plugin-uni       | **最核心的 `uni 插件`**，没有它就不能在 vite 项目跑 uniapp，其他所有的 `uni插件` 都需要经通过它的手来编译，所以写法上，都是先写 `UniXXX`，再写 `Uni`，见下文                          |
 |  @uni-helper/vite-plugin-uni-pages   | `uni 插件`，也是 `unibest 灵魂插件`，`route-block` 就是它的功劳，让你可以直接在本文件就能设置页面的路元信息，无需跑去 `pages.json` 配置，同时支持 `pages.config.ts` 编写 `pages.json` |
-| @uni-helper/vite-plugin-uni-layouts  | `uni 插件`，支多种 `layouts` 布局，群友脑洞大开，充分利用这个特性实现平时不容实现的写法                                                                                               |
+| @uni-helper/vite-plugin-uni-layouts  | `uni 插件`，支持多种 `layouts` 布局，群友脑洞大开，充分利用这个特性实现平时不容易实现的布局                                                                                           |
 | @uni-helper/vite-plugin-uni-manifest | `uni 插件`，支持 `manifest.config.ts` 编写 `manifest.json`                                                                                                                            |
 
 `UniXXX()` 插件都需要在 `uni()` 之前引入，因为最终都需要 `Uni` 来处理所有的代码。如下图：
@@ -53,7 +91,7 @@
 - `vite-plugin-uni-manifest`
 
   - 介绍：使用 `TypeScript` 来编写 `uni-app` 的 `manifest.json`
-  - 访问地址：[@uni-helper/vite-plugin-uni-manifest](https://github.com/uni-helper/vite-plugin-uni-manifest)
+  - 访问地址：[@uni-helper/vite-plugin-uni-manifest](https://github.com/uni-helper/vite-plugin-uni-manifest) -->
 
 ## vite-plugin-uni-pages
 
@@ -61,13 +99,14 @@
 
 `src/pages` 目录下的每个文件都代表着一个路由。要创建新页面，只需要在这个目录里新增 `.vue` 文件，插件会自动生成对应的 `pages.json` 文件。
 
-`route` 代码块则可以配置页面相关信息，这些信息会自动同步到 `page.json`，无需切换到 `page.json` 进行配置。
+`route` 代码块则可以配置页面相关信息，这些信息会自动同步到 `pages.json`，无需切换到 `pages.json` 进行配置。
+
+### 温馨提示
 
 > `pages.json` 文件是自动生成的，请不要手动修改，全局的东西请在 `pages.config.ts` 里面配置，页面上的东西请在 `vue` 文件的 `route` 代码块配置，如下图。
 
 ```vue [src/pages/index.vue]
 <!-- 使用 type="home" 属性设置首页，其他页面不需要设置，默认为page -->
-<!-- 推荐使用json5，更强大，且允许注释 -->
 <route lang="json5" type="home">
 {
   style: {
@@ -113,8 +152,47 @@
 UniPages({
   exclude: ['**/components/**/**.*'],
   subPackages: ['src/pages-sub'], // 是个数组，可以配置多个，但不能为 `src/pages` 里面的子目录
+});
+```
+
+### 额外配置页面和条件页面
+
+普通页面建议直接放到 `src/pages`，通过文件路由自动生成 `pages.json`。如果确实有少量页面不能通过文件路由生成，也可以在 `pages.config.ts` 中追加 uni-app 原生的 `pages` 配置。
+
+```ts [pages.config.ts]
+export default defineUniPages({
+  pages: [
+    {
+      path: 'pages/manual/index',
+      style: {
+        navigationBarTitleText: '手动配置页面',
+      },
+    },
+  ],
 })
 ```
+
+如果页面只在某个平台存在，不要手动修改生成后的 `pages.json`。推荐把平台差异放到独立目录，然后在 `vite.config.ts` 的 `UniPages` 配置中按 `UNI_PLATFORM` 控制 `exclude`、`include` 或 `subPackages`。
+
+```ts [vite.config.ts]
+const { UNI_PLATFORM } = process.env
+const excludePages: string[] = ['**/components/**/**.*']
+const subPackages: string[] = ['src/pages-demo']
+
+if (UNI_PLATFORM === 'mp-weixin') {
+  subPackages.push('src/pages-weixin')
+}
+else {
+  excludePages.push('src/pages-weixin/**/**.*')
+}
+
+UniPages({
+  exclude: excludePages,
+  subPackages,
+})
+```
+
+`pages.config.ts` 适合放全局配置和少量手动页面；单个页面自己的标题、导航栏等配置，仍然优先写在页面的 `route` 代码块里。
 
 ## vite-plugin-uni-layouts
 
@@ -135,6 +213,17 @@ UniPages({
 </route>
 ```
 
+如果是 `definePage`写法则为：
+
+```ts [src/pages/demo.vue]
+definePage({
+  layout: 'demo',
+  style: {
+    navigationBarTitleText: '关于',
+  },
+});
+```
+
 ```vue [src/layouts/demo.vue]
 <template>
   <view>
@@ -150,6 +239,14 @@ UniPages({
 得益于 [@uni-helper/vite-plugin-uni-manifest](https://github.com/uni-helper/vite-plugin-uni-manifest)，你可以使用 `TypeScript` 来编写 `manifest.json`。
 
 > `manifest.json` 文件是自动生成的，请不要手动修改，需要配置的内容请在 `manifest.config.ts` 里面配置。
+
+## App.ku.vue 全局挂载组件
+
+在 `src/App.ku.vue` 里面可以全局挂载组件，这样在所有页面都可以使用这个组件。
+
+文档地址：[uni-ku/root](https://github.com/uni-ku/root)
+
+目的：解决 `uniapp` 无法使用根部组件问题
 
 ## 总结
 

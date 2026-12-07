@@ -5,8 +5,8 @@
 [![GitHub Repo stars](https://img.shields.io/github/stars/codercup/unibest?style=flat&logo=github)](https://github.com/codercup/unibest)
 [![GitHub Repo stars](https://img.shields.io/github/stars/feige996/unibest?style=flat&logo=github)](https://github.com/feige996/unibest)
 [![star](https://gitee.com/codercup/unibest/badge/star.svg?theme=dark)](https://gitee.com/codercup/unibest)
-![node version](https://img.shields.io/badge/node-%3E%3D18-green)
-![pnpm version](https://img.shields.io/badge/pnpm-%3E%3D7.30-green)
+![node version](https://img.shields.io/badge/node-%3E%3D20-green)
+![pnpm version](https://img.shields.io/badge/pnpm-%3E%3D8.0-green)
 ![GitHub License](https://img.shields.io/github/license/codercup/unibest)
 
 </div>
@@ -17,22 +17,17 @@
 
 `unibest` 内置了 `约定式路由`、`layout布局`、`请求封装`、`请求拦截`、`登录拦截`、`UnoCSS`、`i18n多语言` 等基础功能，提供了 `代码提示`、`自动格式化`、`统一配置`、`代码片段` 等辅助功能，让你编写 `uniapp` 拥有 `best` 体验 （ `unibest 的由来`）。
 
-> `unibest` 目前支持 `H5`、`小程序` 和 `App`。
+`unibest` 默认支持所有的 `uniapp` 平台（`H5`、`小程序` 和 `App`），但是具体支持情况还要看您所选的 `UI 库` 是否支持。
 
 ## ⭐ Star History
 
-Github Star History 实时地址：[https://star-history.com/#codercup/unibest&Date](https://star-history.com/#codercup/unibest&Date) 。
+同类模板对比实时地址：[https://www.star-history.com/#Ares-Chang/uni-vitesse&uni-helper/vitesse-uni-app&codercup/unibest&unibest-tech/unibest&DaMaiCoding/uni-plus&Date](https://www.star-history.com/#Ares-Chang/uni-vitesse&uni-helper/vitesse-uni-app&codercup/unibest&unibest-tech/unibest&DaMaiCoding/uni-plus&Date)
 
-[![Star History Chart](https://api.star-history.com/svg?repos=codercup/unibest&type=Date)](https://star-history.com/#codercup/unibest&Date)
+如图所示，两个高高的都是 `unibest`，分别是新旧仓库。
 
-与同类型模板对比，如下图，红色的为 `unibest`，后来居上，遥遥领先。
+黄色的是旧的 `codercup`，秘钥丢失，进不去了。粉色的新的仓库（`unibest-tech`），目前正在积极维护。
 
-:::details
-
-[![Star History Chart](https://api.star-history.com/svg?repos=codercup/unibest,Ares-Chang/uni-vitesse,uni-helper/vitesse-uni-app&type=Date)](https://star-history.com/#codercup/unibest&Ares-Chang/uni-vitesse&uni-helper/vitesse-uni-app&Date)
-
-同类模板对比实时地址：[https://star-history.com/#codercup/unibest&Ares-Chang/uni-vitesse&uni-helper/vitesse-uni-app&Date](https://star-history.com/#codercup/unibest&Ares-Chang/uni-vitesse&uni-helper/vitesse-uni-app&Date)
-:::
+![Star History Chart](./star-history-20251231.png)
 
 ## 🗂 生成过程
 
@@ -60,6 +55,7 @@ npx degit dcloudio/uni-preset-vue#vite-ts my-vue3-project
   - vite-plugin-uni-layouts
   - vite-plugin-uni-manifest
   - vite-plugin-uni-platform
+- ku/root 插件
 - UI 库（默认 `wot-ui`，支持替换其他 `UI库`)
 - pinia + pinia-plugin-persistedstate
 - 通用功能
@@ -97,100 +93,79 @@ npx degit dcloudio/uni-preset-vue#vite-ts my-vue3-project
 
 ## 📦 目录结构
 
-通过 `tree -I node_modules -I dist -I .git -a > tree.md` 命令生成。
+### 本仓库结构（CLI 开发者）
 
-```txt
-.
-├── .editorconfig
-├── .eslintignore
-├── .eslintrc-auto-import.json
-├── .eslintrc.cjs
-├── .gitignore
-├── .husky
-├── .npmrc
-├── .prettierignore
-├── .prettierrc.cjs
-├── .stylelintignore
-├── .stylelintrc.cjs
-├── .vscode
-├── LICENSE
-├── README.md
-├── commitlint.config.cjs
-├── env
-│   ├── .env
-│   ├── .env.development
-│   ├── .env.production
-│   └── .env.test
-├── favicon.ico
-├── index.html
-├── manifest.config.ts
-├── package.json
-├── pages.config.ts
-├── src
-│   ├── App.vue
-│   ├── components
-│   │   └── .gitkeep
-│   ├── env.d.ts
-│   ├── hooks
-│   │   ├── .gitkeep
-│   │   ├── useRequest.ts
-│   │   └── useUpload.ts
-│   ├── interceptors
-│   │   ├── index.ts
-│   │   ├── prototype.ts
-│   │   ├── request.ts
-│   │   └── route.ts
-│   ├── layouts
-│   │   ├── default.vue
-│   │   └── demo.vue
-│   ├── main.ts
-│   ├── manifest.json
-│   ├── pages
-│   │   ├── about
-│   │   │   ├── about.vue
-│   │   │   └── components
-│   │   │   ├── request.vue
-│   │   │   └── upload.vue
-│   │   └── index
-│   │   └── index.vue
-│   ├── pages-sub
-│   │   └── demo
-│   │   └── index.vue
-│   ├── pages.json
-│   ├── service
-│   │   └── index
-│   │   └── foo.ts
-│   ├── static
-│   │   ├── images
-│   │   │   └── .gitkeep
-│   │   ├── logo.svg
-│   │   └── tabbar
-│   │   ├── example.png
-│   │   ├── exampleHL.png
-│   │   ├── home.png
-│   │   ├── homeHL.png
-│   │   ├── personal.png
-│   │   └── personalHL.png
-│   ├── store
-│   │   ├── index.ts
-│   │   └── user.ts
-│   ├── style
-│   │   └── index.scss
+```
+unibest/                    # 主仓库（main 分支）
+├── packages/
+│   └── cli/                # CLI 脚手架工具（发布到 npm）
+├── src/                    # 模板源码
+└── 其他配置文件
+```
+
+> CLI 会从 `base` 分支拉取基础代码生成用户项目。
+
+### 用户项目结构（创建项目后）
+
+```
+my-project/                 # 用户项目
+├── src/                    # 源码
+├── pages.json              # 页面配置
+├── manifest.json           # 应用配置
+├── App.vue                 # 应用入口
+├── main.ts                 # 入口文件
+└── 其他配置文件
+```
+
+> 用户项目不包含 `packages/` 目录。
+
+## 🏗️ 项目架构
+
+unibest 采用 **Monorepo** 架构设计，包含两部分：
+
+1. **模板源码** - 用户创建项目的基础代码
+2. **CLI 脚手架** - `packages/cli/` 目录，发布到 npm 包 `create-unibest`
+
+**用户使用流程：**
+```
+pnpm create unibest my-project
+         ↓
+安装 create-unibest 包（npm）
+         ↓
+从 Git base 分支克隆模板
+```
+
+> 详细的用户项目目录结构，请查看 [快速开始篇](./2-start)。
+
+## 🗂 生成过程
+│   │   ├── config.ts
+│   │   ├── index.vue
+│   │   ├── README.md
+│   │   ├── store.ts
+│   │   └── types.ts
 │   ├── types
+│   │   ├── async-component.d.ts
+│   │   ├── async-import.d.ts
 │   │   ├── auto-import.d.ts
-│   │   ├── global.d.ts
-│   │   ├── shims-uni.d.ts
+│   │   ├── components.d.ts
 │   │   └── uni-pages.d.ts
+│   ├── typings.d.ts
 │   ├── typings.ts
-│   ├── uni.scss
 │   ├── uni_modules
 │   │   └── .gitkeep
+│   ├── uni.scss
 │   └── utils
-│   ├── http.ts
-│   ├── index.ts
-│   └── platform.ts
+│       ├── debounce.ts
+│       ├── index.ts
+│       ├── systemInfo.ts
+│       ├── toLoginPage.ts
+│       ├── updateManager.wx.ts
+│       └── uploadFile.ts
 ├── tsconfig.json
-├── uni-pages.d.ts
 ├── uno.config.ts
+├── vite-plugins
+│   ├── copy-native-resources.ts
+│   ├── README.md
+│   └── sync-manifest-plugins.ts
 └── vite.config.ts
 ```
